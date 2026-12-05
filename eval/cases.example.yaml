@@ -1,0 +1,43 @@
+# Copy to eval/cases.yaml and describe YOUR photos (put them in eval/photos/).
+# Every key in `expect` is optional; only listed fields are scored.
+#   intent          expected intent (log_food, cook_add, ...)
+#   name_contains   any of these substrings in items[0].name or name_en (case-insensitive)
+#   brand_contains  any of these substrings in items[0].brand
+#   scale_g         grams shown on the scale; parse_scale(scale_raw) must be within ±1 g
+#   label           basis (100g | 100ml | serving) + kcal/protein/fat/carbs, each ±2% or ±0.2
+#   barcode         digits as a QUOTED string
+
+- id: scale-kg-comma
+  photos: [scale_kg_comma.jpg]        # display "1,250 kg", kitchen light
+  text: "курица"
+  expect:
+    intent: log_food
+    scale_g: 1250
+    name_contains: [кур, chicken]
+
+- id: label-lv-100g
+  photos: [label_lv_jogurts.jpg]      # Latvian table "uz 100 g"
+  expect:
+    label: {basis: "100g", kcal: 72, protein: 3.4, fat: 2.5, carbs: 9.1}
+
+- id: label-ru-serving
+  photos: [label_ru_batonchik.jpg]    # Russian table "на 1 порцию (40 г)"
+  expect:
+    label: {basis: serving, kcal: 168, protein: 6.0, fat: 7.2, carbs: 20.0}
+
+- id: package-text-150g
+  photos: [pack_tvorog_front.jpg, pack_tvorog_back.jpg]
+  text: "съел 150 г"
+  expect:
+    intent: log_food
+    name_contains: [творог, cottage]
+    brand_contains: [Tere]
+    barcode: "4740125000123"
+
+- id: dish-on-scale
+  photos: [dish_pasta_scale.jpg]      # plate with pasta on the scale, "412 g"
+  text: "паста"
+  expect:
+    intent: log_food
+    scale_g: 412
+    name_contains: [паст, pasta]

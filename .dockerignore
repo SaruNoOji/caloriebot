@@ -1,0 +1,15 @@
+.env
+.env.*
+data/
+eval/
+tests/
+docs/
+.venv/
+.git/
+**/__pycache__/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+*.db.gz
+*.sqlite*

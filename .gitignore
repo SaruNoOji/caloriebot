@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime data: database, backups
+data/
+
+# personal photos and eval output
+eval/photos/
+eval/results/
+eval/cases.yaml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# database dumps anywhere in the tree
+*.db
+*.db-wal
+*.db-shm
+*.db.gz
+*.sqlite*
+
+# deploy archive (git archive)
+*.tar.gz

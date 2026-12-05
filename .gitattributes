@@ -1,0 +1,3 @@
+# LF everywhere, regardless of core.autocrlf on Windows: shell scripts and the Dockerfile
+# run on Linux (VPS / container) and break with CRLF (e.g. "bad interpreter" in scripts/restore.sh).
+* text=auto eol=lf
