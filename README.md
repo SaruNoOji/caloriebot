@@ -8,7 +8,18 @@ A self-hosted Telegram bot for tracking calories and macros from **text, photos 
 
 Built for a household of two who cook and eat together; it also works for one person. It is a personal tool, not a SaaS. The bot speaks **English or Russian** (`BOT_LANGUAGE`, one per deployment) and understands messages and packaging in English, Russian and Latvian.
 
-<!-- TODO: demo GIF or 2–3 screenshots: photo of a scale → entry; label photo; cooking a dish -->
+<table>
+<tr>
+<td><img src="docs/screenshots/start.png" width="260" alt="/start: what the bot understands"></td>
+<td><img src="docs/screenshots/asks-weight.png" width="260" alt="No weight given: the bot asks instead of guessing"></td>
+<td><img src="docs/screenshots/scale-correction.png" width="260" alt="Photo of a scale, then a one-line correction by reply"></td>
+</tr>
+<tr>
+<td align="center"><code>/start</code>: plain-language input</td>
+<td align="center">No weight → the bot asks, never guesses</td>
+<td align="center">Scale photo misread (184 vs 134 g) → fixed with a reply</td>
+</tr>
+</table>
 
 ## What it does
 
