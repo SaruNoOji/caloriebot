@@ -66,7 +66,7 @@ Known weak spot: hard scale photos (upside-down display, "0" on the display). Mi
 
 ### Tests
 
-335 tests (`uv run pytest`): nutrition math, services on a temporary SQLite, AI response validation, deduplication, separate diaries, lookup clients with mocked HTTP, completeness of the English message catalog. No network or API keys needed.
+336 tests (`uv run pytest`): nutrition math, services on a temporary SQLite, AI response validation, deduplication, separate diaries, lookup clients with mocked HTTP, completeness of the English message catalog. No network or API keys needed.
 
 ## Quick start
 

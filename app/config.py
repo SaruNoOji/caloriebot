@@ -12,7 +12,10 @@ from typing_extensions import Annotated
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=".env", env_file_encoding="utf-8", extra="ignore",
+        hide_input_in_errors=True,  # a misplaced secret must not be echoed in a startup error
+    )
 
     telegram_bot_token: SecretStr
     allowed_user_ids: Annotated[list[int], NoDecode]
