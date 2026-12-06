@@ -1,0 +1,42 @@
+# .github/workflows/devlog.yml in a PUBLIC project repository.
+# Public repositories cannot call a reusable workflow from a private repository,
+# so this copy does the same steps inline. The logic still lives in the devlog
+# repository (scripts/summarize.py), only this glue is duplicated.
+# Secrets are not exposed to workflows from forks; this runs on push only.
+name: devlog
+on: { push: { branches: ["**"] } }
+permissions:
+  contents: read
+jobs:
+  devlog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_DEVLOG_TOKEN: ${{ secrets.DEVLOG_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/checkout@v7
+        if: env.HAS_DEVLOG_TOKEN == 'true'
+        continue-on-error: true
+        with:
+          repository: ${{ github.repository_owner }}/devlog
+          ref: main
+          token: ${{ secrets.DEVLOG_TOKEN }}
+          path: .devlog-tool
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        if: env.HAS_DEVLOG_TOKEN == 'true'
+        continue-on-error: true
+        with: { python-version: "3.12" }
+      - if: env.HAS_DEVLOG_TOKEN == 'true'
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEVLOG_TOKEN: ${{ secrets.DEVLOG_TOKEN }}
+          DEVLOG_REPO: ${{ github.repository_owner }}/devlog
+        run: |
+          python -m pip install --quiet --disable-pip-version-check -r .devlog-tool/scripts/requirements.txt
+          python .devlog-tool/scripts/summarize.py --repo-path .
